@@ -8,6 +8,7 @@ import {
   RefreshControl,
   Image,
   Dimensions,
+  Linking,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useAuthStore } from '../src/store/authStore';
@@ -39,6 +40,10 @@ export default function Home() {
     router.replace('/');
   };
 
+  const openWhatsApp = () => {
+    Linking.openURL('https://wa.me/5552149647');
+  };
+
   if (!user) return null;
 
   const isAdmin = user.role === 'admin';
@@ -54,6 +59,7 @@ export default function Home() {
             tintColor="#9333EA"
           />
         }
+        showsVerticalScrollIndicator={false}
       >
         {/* Header */}
         <View style={styles.header}>
@@ -66,7 +72,7 @@ export default function Home() {
               </View>
             )}
           </View>
-          <TouchableOpacity onPress={handleLogout} style={styles.logoutButton}>
+          <TouchableOpacity testID="logout-button" onPress={handleLogout} style={styles.logoutButton}>
             <Ionicons name="log-out-outline" size={24} color="#9CA3AF" />
           </TouchableOpacity>
         </View>
@@ -119,6 +125,7 @@ export default function Home() {
           <Text style={styles.sectionTitle}>Acciones Rápidas</Text>
           <View style={styles.actionsGrid}>
             <TouchableOpacity
+              testID="menu-button"
               style={styles.actionButton}
               onPress={() => router.push('/menu')}
             >
@@ -126,14 +133,26 @@ export default function Home() {
               <Text style={styles.actionText}>Menú</Text>
             </TouchableOpacity>
             <TouchableOpacity
+              testID="history-button"
               style={styles.actionButton}
               onPress={() => router.push('/history')}
             >
               <Ionicons name="time" size={28} color="#FFFFFF" />
               <Text style={styles.actionText}>Historial</Text>
             </TouchableOpacity>
+          </View>
+          
+          <View style={styles.actionsGrid}>
+            <TouchableOpacity
+              style={[styles.actionButton, styles.whatsappButton]}
+              onPress={openWhatsApp}
+            >
+              <Ionicons name="logo-whatsapp" size={28} color="#FFFFFF" />
+              <Text style={styles.actionText}>Pedir</Text>
+            </TouchableOpacity>
             {isAdmin && (
               <TouchableOpacity
+                testID="admin-button"
                 style={[styles.actionButton, styles.adminButton]}
                 onPress={() => router.push('/admin')}
               >
@@ -144,13 +163,49 @@ export default function Home() {
           </View>
         </View>
 
-        {/* Promo Banner */}
-        <View style={styles.promoBanner}>
-          <Image
-            source={{ uri: 'https://customer-assets.emergentagent.com/job_play-store-installer/artifacts/i0hsk7l9_Gana%20puntos%20y%20disfruta%20gratis%20tu%20bebida.png' }}
-            style={styles.promoImage}
-            resizeMode="cover"
-          />
+        {/* Promo Banners */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Promociones</Text>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.promosScroll}>
+            <View style={styles.promoBanner}>
+              <Image
+                source={{ uri: 'https://customer-assets.emergentagent.com/job_play-store-installer/artifacts/i0hsk7l9_Gana%20puntos%20y%20disfruta%20gratis%20tu%20bebida.png' }}
+                style={styles.promoImage}
+                resizeMode="cover"
+              />
+            </View>
+            <View style={styles.promoBanner}>
+              <Image
+                source={{ uri: 'https://customer-assets.emergentagent.com/job_play-store-installer/artifacts/qv4820i8_02003421-5e79-4e62-8dff-b8a4f769b0bc.png' }}
+                style={styles.promoImage}
+                resizeMode="cover"
+              />
+            </View>
+            <View style={styles.promoBanner}>
+              <Image
+                source={{ uri: 'https://customer-assets.emergentagent.com/job_play-store-installer/artifacts/cntmx8au_Promociones%20exclusivas%20para%20seguidores.png' }}
+                style={styles.promoImage}
+                resizeMode="cover"
+              />
+            </View>
+          </ScrollView>
+        </View>
+
+        {/* Schedule Card */}
+        <View style={styles.scheduleCard}>
+          <Text style={styles.scheduleTitle}>Horario de Servicio</Text>
+          <View style={styles.scheduleRow}>
+            <Text style={styles.scheduleDay}>Viernes</Text>
+            <Text style={styles.scheduleHours}>4:00 PM - 1:00 AM</Text>
+          </View>
+          <View style={styles.scheduleRow}>
+            <Text style={styles.scheduleDay}>Sábado</Text>
+            <Text style={styles.scheduleHours}>2:00 PM - 3:00 AM</Text>
+          </View>
+          <View style={styles.scheduleRow}>
+            <Text style={styles.scheduleDay}>Domingo</Text>
+            <Text style={styles.scheduleHours}>11:00 AM - 4:00 PM</Text>
+          </View>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -164,6 +219,7 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     padding: 20,
+    paddingBottom: 40,
   },
   header: {
     flexDirection: 'row',
@@ -263,6 +319,7 @@ const styles = StyleSheet.create({
   actionsGrid: {
     flexDirection: 'row',
     gap: 12,
+    marginBottom: 12,
   },
   actionButton: {
     flex: 1,
@@ -272,6 +329,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
   },
+  whatsappButton: {
+    backgroundColor: '#25D366',
+  },
   adminButton: {
     backgroundColor: '#DC2626',
   },
@@ -280,8 +340,13 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     fontSize: 14,
   },
+  promosScroll: {
+    marginHorizontal: -20,
+    paddingHorizontal: 20,
+  },
   promoBanner: {
-    marginTop: 24,
+    width: width * 0.7,
+    marginRight: 12,
     borderRadius: 16,
     overflow: 'hidden',
   },
@@ -289,5 +354,35 @@ const styles = StyleSheet.create({
     width: '100%',
     height: 200,
     borderRadius: 16,
+  },
+  scheduleCard: {
+    backgroundColor: '#1E1E2E',
+    borderRadius: 16,
+    padding: 20,
+    marginTop: 24,
+  },
+  scheduleTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#FCD34D',
+    marginBottom: 16,
+    textAlign: 'center',
+  },
+  scheduleRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: '#374151',
+  },
+  scheduleDay: {
+    fontSize: 15,
+    color: '#FFFFFF',
+    fontWeight: '500',
+  },
+  scheduleHours: {
+    fontSize: 15,
+    color: '#22C55E',
+    fontWeight: '500',
   },
 });

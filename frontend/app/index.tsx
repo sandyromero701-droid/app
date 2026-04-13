@@ -54,6 +54,7 @@ export default function Welcome() {
 
         <View style={styles.buttonsContainer}>
           <TouchableOpacity
+            testID="login-button"
             style={styles.loginButton}
             onPress={() => router.push('/login')}
           >
@@ -61,6 +62,7 @@ export default function Welcome() {
           </TouchableOpacity>
 
           <TouchableOpacity
+            testID="register-button"
             style={styles.registerButton}
             onPress={() => router.push('/register')}
           >

@@ -227,6 +227,7 @@ export default function Admin() {
 
             <View style={styles.actionsRow}>
               <TouchableOpacity
+                testID="add-compra-button"
                 style={[styles.actionBtn, styles.compraBtn]}
                 onPress={() => addPoints('compra')}
                 disabled={actionLoading}
@@ -236,6 +237,7 @@ export default function Admin() {
               </TouchableOpacity>
 
               <TouchableOpacity
+                testID="add-historia-button"
                 style={[styles.actionBtn, styles.historiaBtn]}
                 onPress={() => addPoints('historia')}
                 disabled={actionLoading}

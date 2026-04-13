@@ -102,6 +102,7 @@ export default function Login() {
             </View>
 
             <TouchableOpacity
+              testID="login-submit-button"
               style={[styles.loginButton, isLoading && styles.loginButtonDisabled]}
               onPress={handleLogin}
               disabled={isLoading}
